@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/caveat/index.css';
+
+@theme {
+  --font-serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-hand: 'Caveat Variable', 'Bradley Hand', cursive;
+
+  --color-paper: #f6ece1;
+  --color-paper-light: #fbf6ef;
+  --color-blush: #f2cfc8;
+  --color-blush-deep: #e7afa8;
+  --color-rose: #b4545c;
+  --color-rose-soft: #d98c8c;
+  --color-cocoa: #3a231d;
+  --color-cocoa-soft: #6b4a3d;
+  --color-dusk: #d9c9cc;
+  --color-gold: #c9a063;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    background: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-cocoa);
+    font-family: var(--font-serif);
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    font: inherit;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-cocoa);
+  }
+}
+
+/* Fraunces' "soft" axes give the serif a rounder, hand-set feel */
+.serif-soft {
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1,
+    'opsz' 72;
+}
+
+/* ---------- paper grain: one static SVG noise layer, no per-frame cost ---------- */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .16  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- ambient motion (transform + opacity only) ---------- */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1) rotate(20deg);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--o, 0.6);
+  }
+  85% {
+    opacity: var(--o, 0.6);
+  }
+  100% {
+    transform: translate3d(var(--dx, 20px), -40vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes rise-heart {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, -8deg)) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--o, 0.5);
+  }
+  50% {
+    transform: translate3d(var(--dx, 14px), -55vh, 0) rotate(calc(var(--r, -8deg) * -1)) scale(1);
+  }
+  88% {
+    opacity: var(--o, 0.5);
+  }
+  100% {
+    transform: translate3d(calc(var(--dx, 14px) * -0.5), -110vh, 0) rotate(var(--r, -8deg)) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.anim-twinkle {
+  animation: twinkle var(--d, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+.anim-drift {
+  animation: drift var(--d, 14s) linear var(--delay, 0s) infinite;
+}
+.anim-rise-heart {
+  animation: rise-heart var(--d, 18s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-twinkle,
+  .anim-drift,
+  .anim-rise-heart {
+    animation: none;
+  }
+  .anim-drift,
+  .anim-rise-heart {
+    opacity: var(--o, 0.5);
+  }
+}
