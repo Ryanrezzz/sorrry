@@ -1,6 +1,6 @@
 # A little chocolate for you 🍫
 
-A small interactive story: an envelope, a gift box, a chocolate to unwrap and bite, and a short handwritten note at the end. Mobile-first, no backend, no tracking, no background music.
+A small interactive story: an envelope, a gift box, a chocolate to unwrap and bite, and a short handwritten note at the end. Mobile-first, no backend, no tracking.
 
 ## The five scenes
 
@@ -12,13 +12,16 @@ A small interactive story: an envelope, a gift box, a chocolate to unwrap and bi
 
 Scenes only move forward through their own interaction. There are no routes or skip controls. A row of hearts at the top shows progress.
 
-## Sound
+## Sound and music
 
-Every sound is a soft effect triggered by her own tap. Nothing autoplays and there is no music. The sounds are synthesized in the browser with the Web Audio API (`src/lib/sound.ts`), so there are no audio files to load:
+**Music.** An original slow piano lullaby in 3/4, composed for this project and synthesized live in the browser (`src/lib/music.ts`). It has a rocking broken-chord left hand, a simple melody, a warm pad and a soft room reverb. It starts only when she taps *Open your surprise*, fades in over about five seconds and loops gently, with quieter interludes between the melodies. For the final note it turns softer and warmer. It pauses when she switches away from the tab.
 
+**Sound effects.** Each tap has its own soft effect, also synthesized (`src/lib/sound.ts`):
 wax seal crack · paper swish · box rattle · satin ribbon · lid lift · pop with music-box chimes · sleeve slide · foil crinkle · chocolate crunch · pen scratching · a quiet closing chord.
 
-The speaker button in the top-right corner mutes them, and the choice is remembered. On iPhone, sounds follow the ring/silent switch, so a phone on silent stays silent.
+There are no audio files and nothing loads from outside. The speaker button in the top-right corner mutes everything, and the choice is remembered. On iPhone, audio follows the ring/silent switch, so a phone on silent stays silent.
+
+To change the tune, edit `CHORDS`, `MELODY_A` and `MELODY_B` (MIDI note numbers) or `BPM` at the top of `src/lib/music.ts`.
 
 ## Run it locally
 
@@ -99,7 +102,7 @@ npx vercel --prod   # publish to the production URL
 │   │   ├── Gift.tsx             scene 2
 │   │   ├── ChocolateStage.tsx   scenes 3 + 4 (shared stage, separate state)
 │   │   └── Apology.tsx          scene 5
-│   └── lib/                     scene list, synthesized sounds, layout + random helpers
+│   └── lib/                     scene list, music + sound synthesis, layout + random helpers
 ├── vercel.json
 └── package.json
 ```

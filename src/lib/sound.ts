@@ -50,7 +50,7 @@ function ensureContext() {
   comp.threshold.value = -18
   comp.ratio.value = 4
   master = ctx.createGain()
-  master.gain.value = muted ? 0 : 0.8
+  master.gain.value = muted ? 0 : 1
   master.connect(comp).connect(ctx.destination)
 
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate)
@@ -237,6 +237,12 @@ export const sfx = {
   },
 }
 
+/** Shared context + master bus for the music engine. Only call from a user gesture the first time. */
+export function getAudio() {
+  const c = ensureContext()
+  return c && master ? { ctx: c, master } : null
+}
+
 export function isMuted() {
   return muted
 }
@@ -248,7 +254,7 @@ export function setMuted(next: boolean) {
   } catch {
     /* private mode: fine */
   }
-  if (ctx && master) master.gain.setTargetAtTime(next ? 0 : 0.8, ctx.currentTime, 0.05)
+  if (ctx && master) master.gain.setTargetAtTime(next ? 0 : 1, ctx.currentTime, 0.05)
   listeners.forEach((l) => l())
 }
 

@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import SoftButton from '../components/SoftButton'
 import { HEART_PATH } from '../components/shapes'
 import { wait } from '../lib/scenes'
+import { music } from '../lib/music'
 import { sfx } from '../lib/sound'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -24,6 +25,7 @@ export default function Opening({ onDone }: { onDone: () => void }) {
     setOpening(true)
     const k = reduce ? 0.35 : 1
 
+    music.start() // begins softly from this tap, never on its own
     sfx.seal()
     animate('[data-seal]', { scale: [1, 1.15, 0], rotate: [0, -8, 24], opacity: [1, 1, 0] }, { duration: 0.55 * k })
     await wait(320 * k)

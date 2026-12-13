@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Background from './components/Background'
 import Progress from './components/Progress'
 import SoundToggle from './components/SoundToggle'
@@ -7,6 +7,7 @@ import Apology from './scenes/Apology'
 import ChocolateStage from './scenes/ChocolateStage'
 import Gift from './scenes/Gift'
 import Opening from './scenes/Opening'
+import { music } from './lib/music'
 import { sceneIndex, type Scene } from './lib/scenes'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -18,6 +19,11 @@ export default function App() {
     (from: Scene, to: Scene) => setScene((current) => (current === from ? to : current)),
     [],
   )
+
+  // the music turns a little softer and warmer for the final note
+  useEffect(() => {
+    if (scene === 'apology') music.tender()
+  }, [scene])
 
   // scenes 3 + 4 share one stage so the chocolate stays put between them
   const key = scene === 'unwrap' || scene === 'bite' ? 'chocolate' : scene
